@@ -1,0 +1,92 @@
+.cart-container {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cart-item-card {
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+}
+
+.cart-item-card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1) !important;
+}
+
+.cart-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+  background-color: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+.qty-display {
+  min-width: 30px;
+  text-align: center;
+}
+
+.remove-btn {
+  border-radius: 50% !important;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: #dc3545;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.summary-card {
+  border-radius: 16px !important;
+  position: sticky;
+  top: 20px;
+}
+
+.checkout-form {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-cart {
+  animation: fadeIn 0.5s ease;
+}
+
+.toast-container .toast {
+  border-radius: 10px;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

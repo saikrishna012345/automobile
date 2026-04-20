@@ -1,0 +1,126 @@
+<div class="admin-page p-4">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1"><i class="bi bi-eye me-2"></i>View Products</h2>
+      <p class="text-muted mb-0">{{ filteredProducts.length }} of {{ products.length }} products</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm stat-card">
+        <div class="card-body text-center">
+          <i class="bi bi-box-seam fs-2 text-primary"></i>
+          <h3 class="fw-bold mt-2 mb-0">{{ products.length }}</h3>
+          <small class="text-muted">Total Products</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm stat-card">
+        <div class="card-body text-center">
+          <i class="bi bi-check-circle fs-2 text-success"></i>
+          <h3 class="fw-bold mt-2 mb-0">{{ getInStockCount() }}</h3>
+          <small class="text-muted">In Stock</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm stat-card">
+        <div class="card-body text-center">
+          <i class="bi bi-x-circle fs-2 text-danger"></i>
+          <h3 class="fw-bold mt-2 mb-0">{{ products.length - getInStockCount() }}</h3>
+          <small class="text-muted">Out of Stock</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm stat-card">
+        <div class="card-body text-center">
+          <i class="bi bi-currency-rupee fs-2 text-warning"></i>
+          <h3 class="fw-bold mt-2 mb-0">₹{{ getTotalValue() | number }}</h3>
+          <small class="text-muted">Inventory Value</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="Search by name, ID..."
+              [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            <i class="bi bi-x-circle me-1"></i>Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Table -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-4">ID</th>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Rating</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of filteredProducts" class="product-row">
+              <td class="ps-4 fw-semibold text-muted">#{{ p.productId }}</td>
+              <td>
+                <img [src]="p.imageUrl" class="rounded" style="width: 45px; height: 45px; object-fit: cover;"
+                  alt="{{ p.productName }}">
+              </td>
+              <td>
+                <div class="fw-semibold">{{ p.productName }}</div>
+                <small class="text-muted">{{ p.description | slice:0:50 }}...</small>
+              </td>
+              <td><span class="badge bg-primary-subtle text-primary">{{ p.category }}</span></td>
+              <td class="fw-bold text-success">₹{{ p.productPrice | number }}</td>
+              <td>
+                <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                <span class="small">{{ p.rating }}</span>
+              </td>
+              <td>
+                <span class="badge rounded-pill px-3 py-2"
+                  [ngClass]="p.inStock ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                  <i class="bi me-1" [ngClass]="p.inStock ? 'bi-check-circle' : 'bi-x-circle'"></i>
+                  {{ p.inStock ? 'In Stock' : 'Out of Stock' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-center py-4" *ngIf="filteredProducts.length === 0">
+        <i class="bi bi-search display-4 text-muted"></i>
+        <p class="text-muted mt-2">No products found</p>
+      </div>
+    </div>
+  </div>
+</div>

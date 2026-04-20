@@ -1,0 +1,119 @@
+<div class="products-container p-4">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1"><i class="bi bi-box-seam me-2"></i>Our Products</h2>
+      <p class="text-muted mb-0">Showing {{ filteredProducts.length }} of {{ products.length }} products</p>
+    </div>
+  </div>
+
+  <!-- Filters Bar -->
+  <div class="card border-0 shadow-sm mb-4 filter-bar">
+    <div class="card-body py-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="Search products..."
+              [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+            <option value="">Sort By</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="name">Name: A-Z</option>
+            <option value="rating">Rating: High to Low</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            <i class="bi bi-x-circle me-1"></i>Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="row g-4" *ngIf="filteredProducts.length > 0; else noResults">
+    <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let p of filteredProducts">
+      <div class="card h-100 shadow-sm border-0 product-card position-relative">
+        <!-- Wishlist Heart -->
+        <button class="btn wishlist-btn position-absolute" (click)="toggleWishlist(p, $event)"
+          [class.active]="isInWishlist(p.productId)">
+          <i class="bi" [ngClass]="isInWishlist(p.productId) ? 'bi-heart-fill' : 'bi-heart'"></i>
+        </button>
+
+        <!-- Out of stock badge -->
+        <span class="badge bg-danger position-absolute stock-badge" *ngIf="!p.inStock">Out of Stock</span>
+
+        <!-- Category badge -->
+        <span class="badge bg-primary position-absolute category-badge">{{ p.category }}</span>
+
+        <a (click)="openDetails(p.productId)" class="text-decoration-none text-dark" style="cursor: pointer;">
+          <img [src]="p.imageUrl" class="card-img-top p-3 rounded" style="height: 200px; object-fit: cover;"
+            [class.opacity-50]="!p.inStock">
+          <div class="card-body d-flex flex-column pb-2">
+            <h5 class="card-title fw-bold mb-1">{{ p.productName }}</h5>
+            <p class="card-text text-muted small flex-grow-1">{{ p.description }}</p>
+            <!-- Rating -->
+            <div class="mb-2">
+              <span class="text-warning" *ngFor="let star of getStars(p.rating)">
+                <i class="bi bi-star-fill"></i>
+              </span>
+              <span class="text-warning" *ngIf="getHalfStar(p.rating)">
+                <i class="bi bi-star-half"></i>
+              </span>
+              <span class="text-muted small ms-1">({{ p.rating }})</span>
+            </div>
+            <div>
+              <span class="fs-5 fw-bold text-success">₹{{ p.productPrice | number }}</span>
+            </div>
+          </div>
+        </a>
+        <!-- Quick Add to Cart -->
+        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+          <button class="btn btn-sm w-100 rounded-pill fw-semibold"
+            [class.btn-success]="p.inStock" [class.btn-secondary]="!p.inStock"
+            [disabled]="!p.inStock"
+            (click)="quickAddToCart(p, $event)">
+            <i class="bi bi-cart-plus me-1"></i>
+            {{ p.inStock ? 'Add to Cart' : 'Out of Stock' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noResults>
+    <div class="text-center py-5">
+      <i class="bi bi-search display-1 text-muted"></i>
+      <h4 class="mt-3 text-muted">No products found</h4>
+      <p class="text-muted">Try adjusting your search or filters</p>
+      <button class="btn btn-primary" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  </ng-template>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" *ngIf="showToast">
+    <div class="toast show align-items-center text-white border-0"
+      [class.bg-success]="toastType === 'success'" [class.bg-info]="toastType === 'info'">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">
+          <i class="bi bi-check-circle me-2" *ngIf="toastType === 'success'"></i>
+          <i class="bi bi-info-circle me-2" *ngIf="toastType === 'info'"></i>
+          {{ toastMessage }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showToast = false"></button>
+      </div>
+    </div>
+  </div>
+</div>

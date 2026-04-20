@@ -1,0 +1,89 @@
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px !important;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.12) !important;
+}
+
+.wishlist-btn {
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.1rem;
+  color: #999;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.wishlist-btn:hover, .wishlist-btn.active {
+  color: #e74c3c;
+  background: #fff;
+  transform: scale(1.15);
+}
+
+.stock-badge {
+  top: 40px;
+  left: 10px;
+  z-index: 10;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.category-badge {
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  opacity: 0.85;
+}
+
+.filter-bar {
+  border-radius: 12px !important;
+}
+
+.filter-bar .form-control:focus,
+.filter-bar .form-select:focus {
+  box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.25);
+  border-color: #198754;
+}
+
+.toast-container .toast {
+  border-radius: 10px;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.products-container {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

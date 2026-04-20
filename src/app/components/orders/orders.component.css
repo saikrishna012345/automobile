@@ -1,0 +1,54 @@
+.orders-container {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.order-card {
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent !important;
+}
+
+.order-card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1) !important;
+  border-left-color: #198754 !important;
+}
+
+.order-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.filter-bar {
+  border-radius: 12px !important;
+}
+
+.progress {
+  border-radius: 10px;
+  background-color: #e9ecef;
+}
+
+.progress-bar {
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.empty-orders {
+  animation: fadeIn 0.5s ease;
+}
+
+.toast-container .toast {
+  border-radius: 10px;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

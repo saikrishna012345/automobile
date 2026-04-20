@@ -1,0 +1,106 @@
+<!-- ═══════════════════════════════════════════════════════
+     ADMIN DASHBOARD SHELL
+     • Desktop: fixed left sidebar + scrollable main
+     • Mobile:  sticky top bar + slide-out drawer
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- ─── MOBILE TOP BAR ───────────────────────────────────── -->
+<header class="admin-topbar d-md-none">
+  <a routerLink="/admin-dashboard" class="topbar-brand" (click)="closeSidebar()">
+    <i class="bi bi-shield-lock-fill text-warning"></i>
+    <span>Admin Panel</span>
+  </a>
+  <button class="hamburger-btn" (click)="toggleSidebar()" [class.open]="sidebarOpen" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- ─── BACKDROP ──────────────────────────────────────────── -->
+<div class="sidebar-overlay d-md-none"
+     [class.visible]="sidebarOpen"
+     (click)="closeSidebar()">
+</div>
+
+<!-- ─── LAYOUT ───────────────────────────────────────────── -->
+<div class="admin-layout">
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+  <aside class="admin-sidebar" [class.sidebar-open]="sidebarOpen">
+
+    <!-- Brand (desktop) -->
+    <div class="sidebar-brand d-none d-md-flex">
+      <a routerLink="/admin-dashboard" class="brand-link" (click)="closeSidebar()">
+        <i class="bi bi-shield-lock-fill text-warning"></i>
+        <span>Admin Panel</span>
+      </a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Nav links -->
+    <nav class="sidebar-nav">
+      <a routerLink="/admin-dashboard/view-products" class="nav-item-link"
+         routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+         (click)="closeSidebar()">
+        <i class="bi bi-eye-fill"></i>
+        <span>View Products</span>
+        <span class="nav-badge ms-auto">{{ totalProducts }}</span>
+      </a>
+      <a routerLink="/admin-dashboard/add-products" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-plus-circle-fill"></i>
+        <span>Add Product</span>
+      </a>
+      <a routerLink="/admin-dashboard/manage-products" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-gear-fill"></i>
+        <span>Manage Products</span>
+      </a>
+      <a routerLink="/admin-dashboard/view-orders" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-receipt-cutoff"></i>
+        <span>View Orders</span>
+        <span class="nav-badge danger ms-auto" *ngIf="totalOrders > 0">{{ totalOrders }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <!-- Quick Stats -->
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-stats">
+      <p class="stats-label">Quick Stats</p>
+      <div class="stat-row">
+        <span><i class="bi bi-box-seam me-2"></i>Products</span>
+        <span class="fw-bold">{{ totalProducts }}</span>
+      </div>
+      <div class="stat-row">
+        <span><i class="bi bi-bag-check me-2"></i>Orders</span>
+        <span class="fw-bold">{{ totalOrders }}</span>
+      </div>
+      <div class="stat-row">
+        <span><i class="bi bi-exclamation-triangle me-2"></i>Out of Stock</span>
+        <span class="fw-bold text-warning">{{ outOfStock }}</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Logout -->
+    <a href="javascript:void(0)" class="nav-item-link logout-link" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span>Logout Admin</span>
+    </a>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────────── -->
+  <main class="admin-main">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

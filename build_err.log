@@ -1,0 +1,32 @@
+[33m>[39m Building...
+[32m√[39m Building...
+Application bundle generation failed. [5.907 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'cart$' does not exist on type 'CartService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/navbar/navbar.component.ts:22:21:
+[37m      22 │     this.cartService.[32mcart$[37m.subscribe(cart => {
+         ╵                      [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'cart' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/navbar/navbar.component.ts:22:37:
+[37m      22 │     this.cartService.cart$.subscribe([32mcart[37m => {
+         ╵                                      [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'total' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/navbar/navbar.component.ts:23:40:
+[37m      23 │ ...cartItemCount = cart.reduce(([32mtotal[37m, item) => total + item.quant...
+         ╵                                 [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS7006: Parameter 'item' implicitly has an 'any' type.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/navbar/navbar.component.ts:23:47:
+[37m      23 │ ...temCount = cart.reduce((total, [32mitem[37m) => total + item.quantity, 0);
+         ╵                                   [32m~~~~[0m
+
+[39m[22m

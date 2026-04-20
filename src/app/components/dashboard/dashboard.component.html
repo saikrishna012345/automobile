@@ -1,0 +1,114 @@
+<!-- ═══════════════════════════════════════════════════════
+     DASHBOARD SHELL
+     • Desktop: fixed left sidebar + scrollable main
+     • Mobile:  top sticky navbar + slide-out drawer
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- ─── MOBILE TOP BAR ───────────────────────────────────── -->
+<header class="mobile-topbar d-md-none">
+  <a routerLink="/dashboard/home" class="topbar-brand" (click)="closeSidebar()">
+    <i class="bi bi-gear-wide-connected text-warning"></i>
+    <span>AutoMobile</span>
+  </a>
+  <div class="topbar-right">
+    <!-- Cart & Wishlist quick-access on mobile -->
+    <a routerLink="/dashboard/cart" class="topbar-icon-btn" (click)="closeSidebar()">
+      <i class="bi bi-cart3"></i>
+      <span class="icon-badge" *ngIf="len > 0">{{ len }}</span>
+    </a>
+    <!-- Hamburger -->
+    <button class="hamburger-btn" (click)="toggleSidebar()" [class.open]="sidebarOpen" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── MOBILE OVERLAY (closes drawer on tap) ────────────── -->
+<div class="sidebar-overlay d-md-none"
+     [class.visible]="sidebarOpen"
+     (click)="closeSidebar()">
+</div>
+
+<!-- ─── LAYOUT WRAPPER ──────────────────────────────────────  -->
+<div class="dash-layout">
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+  <aside class="dash-sidebar" [class.sidebar-open]="sidebarOpen">
+
+    <!-- Brand (desktop only; hidden on mobile inside sidebar) -->
+    <div class="sidebar-brand d-none d-md-flex">
+      <a routerLink="/dashboard/home" class="brand-link">
+        <i class="bi bi-gear-wide-connected text-warning"></i>
+        <span>AutoMobile</span>
+      </a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- User chip -->
+    <div class="sidebar-user" *ngIf="username">
+      <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+      <div class="user-info">
+        <span class="user-label">Logged in as</span>
+        <span class="user-name">{{ username }}</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Nav links -->
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard/home" class="nav-item-link"
+         routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+         (click)="closeSidebar()">
+        <i class="bi bi-house-door-fill"></i>
+        <span>Home</span>
+      </a>
+      <a routerLink="/dashboard/products" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-box-seam-fill"></i>
+        <span>Products</span>
+      </a>
+      <a routerLink="/dashboard/cart" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-cart3"></i>
+        <span>Cart</span>
+        <span class="nav-badge" *ngIf="len > 0">{{ len }}</span>
+      </a>
+      <a routerLink="/dashboard/orders" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-bag-check-fill"></i>
+        <span>Orders</span>
+      </a>
+      <a routerLink="/dashboard/wishlist" class="nav-item-link"
+         routerLinkActive="active"
+         (click)="closeSidebar()">
+        <i class="bi bi-heart-fill"></i>
+        <span>Wishlist</span>
+        <span class="nav-badge" *ngIf="wishlistLen > 0">{{ wishlistLen }}</span>
+      </a>
+    </nav>
+
+    <!-- Spacer -->
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Logout -->
+    <a href="javascript:void(0)" class="nav-item-link logout-link" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span>Logout</span>
+    </a>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────────── -->
+  <main class="dash-main">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

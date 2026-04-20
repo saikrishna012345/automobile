@@ -1,0 +1,316 @@
+/* ═══════════════════════════════════════════════════════
+   DASHBOARD SHELL — FIXED SIDEBAR + MOBILE NAV
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── LAYOUT ──────────────────────────────────────────── */
+.dash-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR (desktop) ───────────────────────────────── */
+.dash-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: #1a1d23;
+  color: #c9d1d9;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+  overflow-y: auto;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+}
+
+/* ─── BRAND ─────────────────────────────────────────────── */
+.sidebar-brand {
+  padding: 20px 20px 16px;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.brand-link i { font-size: 1.4rem; }
+
+/* ─── DIVIDER ────────────────────────────────────────────── */
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 4px 16px;
+}
+
+/* ─── USER CHIP ──────────────────────────────────────────── */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-label {
+  font-size: 0.65rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.user-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── NAV ────────────────────────────────────────────────── */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  gap: 2px;
+}
+
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-item-link i {
+  font-size: 1rem;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-item-link:hover {
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+}
+
+.nav-item-link.active {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.nav-item-link.active i { color: #4ade80; }
+
+.nav-badge {
+  margin-left: auto;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Logout */
+.logout-link {
+  color: #f87171;
+  padding: 12px 14px;
+  margin: 0 10px 16px;
+}
+
+.logout-link:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+.sidebar-spacer { flex: 1; }
+
+/* ─── MAIN CONTENT ───────────────────────────────────────── */
+.dash-main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  background: #f8f9fa;
+  overflow-y: auto;
+}
+
+/* ─── MOBILE TOP BAR ─────────────────────────────────────── */
+.mobile-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #1a1d23;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 1100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.topbar-brand i { font-size: 1.3rem; }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Cart icon on mobile topbar */
+.topbar-icon-btn {
+  position: relative;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  padding: 8px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.topbar-icon-btn:hover { color: #fff; }
+
+.icon-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── HAMBURGER ──────────────────────────────────────────── */
+.hamburger-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  outline: none;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #c9d1d9;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate to X when open */
+.hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── OVERLAY ─────────────────────────────────────────────── */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* Sidebar becomes off-canvas drawer */
+  .dash-sidebar {
+    transform: translateX(-100%);
+    top: 56px;          /* below top bar */
+    height: calc(100vh - 56px);
+    width: 260px;
+    min-width: 260px;
+  }
+
+  /* Slide in when open */
+  .dash-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Brand inside sidebar hidden on mobile (shown in top bar) */
+  .sidebar-brand { display: none !important; }
+
+  /* Main shifts down below top bar, no left margin */
+  .dash-main {
+    margin-left: 0;
+    padding-top: 56px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Reset transform on desktop */
+  .dash-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  /* On desktop the sidebar is always visible */
+  .sidebar-overlay { display: none !important; }
+}

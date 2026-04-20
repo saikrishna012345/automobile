@@ -1,0 +1,122 @@
+<div class="admin-page p-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-plus-circle me-2"></i>Add New Product</h2>
+        <p class="text-muted mb-0">Fill in the details to add a new product to inventory</p>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <!-- Product Name -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Product Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="productName"
+                  placeholder="e.g. Tractor Tire"
+                  [class.is-invalid]="productForm.get('productName')?.invalid && productForm.get('productName')?.touched">
+                <div class="invalid-feedback" *ngIf="productForm.get('productName')?.errors?.['required']">Product name is required</div>
+                <div class="invalid-feedback" *ngIf="productForm.get('productName')?.errors?.['minlength']">Minimum 3 characters</div>
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                <select class="form-select" formControlName="category"
+                  [class.is-invalid]="productForm.get('category')?.invalid && productForm.get('category')?.touched">
+                  <option value="">Select category</option>
+                  <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+                </select>
+                <div class="invalid-feedback">Category is required</div>
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" formControlName="description" rows="3"
+                  placeholder="Detailed description of the product..."
+                  [class.is-invalid]="productForm.get('description')?.invalid && productForm.get('description')?.touched"></textarea>
+                <div class="invalid-feedback" *ngIf="productForm.get('description')?.errors?.['required']">Description is required</div>
+                <div class="invalid-feedback" *ngIf="productForm.get('description')?.errors?.['minlength']">Minimum 10 characters</div>
+              </div>
+
+              <!-- Price -->
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Price (₹) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" class="form-control" formControlName="productPrice"
+                    placeholder="0"
+                    [class.is-invalid]="productForm.get('productPrice')?.invalid && productForm.get('productPrice')?.touched">
+                </div>
+                <div class="invalid-feedback d-block" *ngIf="productForm.get('productPrice')?.errors?.['min'] && productForm.get('productPrice')?.touched">Price must be greater than 0</div>
+              </div>
+
+              <!-- Rating -->
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Rating</label>
+                <input type="number" class="form-control" formControlName="rating"
+                  step="0.1" min="0" max="5" placeholder="4.0">
+              </div>
+
+              <!-- In Stock -->
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Stock Status</label>
+                <div class="form-check form-switch mt-2">
+                  <input class="form-check-input" type="checkbox" formControlName="inStock" id="inStockSwitch">
+                  <label class="form-check-label" for="inStockSwitch">
+                    {{ productForm.get('inStock')?.value ? 'In Stock' : 'Out of Stock' }}
+                  </label>
+                </div>
+              </div>
+
+              <!-- Image URL -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Image URL <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="imageUrl"
+                  placeholder="https://example.com/image.jpg"
+                  [class.is-invalid]="productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched">
+                <div class="invalid-feedback">Image URL is required</div>
+              </div>
+
+              <!-- Image Preview -->
+              <div class="col-12" *ngIf="productForm.get('imageUrl')?.value">
+                <label class="form-label fw-semibold">Preview</label>
+                <div class="border rounded p-2 text-center bg-light">
+                  <img [src]="productForm.get('imageUrl')?.value" class="rounded" style="max-height: 150px; object-fit: cover;"
+                    alt="Preview" (error)="$any($event.target).style.display='none'">
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="col-12">
+                <hr>
+                <div class="d-flex gap-3">
+                  <button type="submit" class="btn btn-success px-4 rounded-pill">
+                    <i class="bi bi-plus-circle me-2"></i>Add Product
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary rounded-pill" (click)="productForm.reset({rating: 4.0, inStock: true})">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" *ngIf="showToast">
+    <div class="toast show align-items-center text-white border-0"
+      [class.bg-success]="toastType === 'success'"
+      [class.bg-danger]="toastType === 'error'">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">{{ toastMessage }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showToast = false"></button>
+      </div>
+    </div>
+  </div>
+</div>
