@@ -15,8 +15,17 @@
           <label class="form-label">Password</label>
           <input type="password" class="form-control" name="password" [(ngModel)]="password" required>
         </div>
-        <button type="submit" class="btn btn-success w-100 rounded-pill py-2">Login</button>
+        <button type="submit" class="btn btn-success w-100 rounded-pill py-2" [disabled]="loading">
+          <span *ngIf="!loading">Login</span>
+          <span *ngIf="loading">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Logging in...
+          </span>
+        </button>
       </form>
+      <div class="text-center mt-4">
+        <p class="text-muted">Don't have an account? <a href="#" (click)="navigateToSignup(); $event.preventDefault()" class="text-success text-decoration-none fw-bold">Sign up</a></p>
+      </div>
     </div>
   </div>
 </div>

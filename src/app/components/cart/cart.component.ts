@@ -33,7 +33,8 @@ export class CartComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    this.username = currentUser.username || '';
     this.loadCart();
   }
 
@@ -45,16 +46,20 @@ export class CartComponent implements OnInit {
   }
 
   increaseQty(item: any) {
-    const result = this.cartService.updateQuantity(item.productId, this.username, (item.quantity || 1) + 1);
+    const newQty = (item.quantity || 1) + 1;
+    const result = this.cartService.updateQuantity(item.productId, this.username, newQty);
     if (result && result.includes('Maximum')) {
       this.displayToast(result, 'error');
+    } else {
+      this.loadCart();
     }
-    this.loadCart();
   }
 
   decreaseQty(item: any) {
-    if ((item.quantity || 1) > 1) {
-      this.cartService.updateQuantity(item.productId, this.username, item.quantity - 1);
+    const currentQty = item.quantity || 1;
+    if (currentQty > 1) {
+      const newQty = currentQty - 1;
+      this.cartService.updateQuantity(item.productId, this.username, newQty);
       this.loadCart();
     }
   }
@@ -66,7 +71,7 @@ export class CartComponent implements OnInit {
   }
 
   getItemTotal(item: any): number {
-    return item.productPrice * (item.quantity || 1);
+    return item.productPrice * (1 - (item.discount || 0) / 100) * (item.quantity || 1);
   }
 
   toggleCheckout() {

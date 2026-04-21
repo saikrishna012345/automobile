@@ -1,0 +1,203 @@
+<div class="container my-4">
+  <div class="row">
+    <!-- Sidebar: Email List -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+              <i class="bi bi-envelope"></i> Email Inbox
+            </h5>
+            <span class="badge bg-warning" *ngIf="getUnreadCount() > 0">{{ getUnreadCount() }}</span>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <!-- Filter Buttons -->
+          <div class="btn-group w-100" role="group">
+            <button 
+              type="button" 
+              class="btn btn-sm"
+              [ngClass]="filterType === 'all' ? 'btn-success' : 'btn-outline-success'"
+              (click)="filterType = 'all'"
+            >
+              All
+            </button>
+            <button 
+              type="button" 
+              class="btn btn-sm"
+              [ngClass]="filterType === 'verification' ? 'btn-success' : 'btn-outline-success'"
+              (click)="filterType = 'verification'"
+            >
+              Verification
+            </button>
+            <button 
+              type="button" 
+              class="btn btn-sm"
+              [ngClass]="filterType === 'password_reset' ? 'btn-success' : 'btn-outline-success'"
+              (click)="filterType = 'password_reset'"
+            >
+              Reset
+            </button>
+          </div>
+
+          <!-- Email List -->
+          <div class="list-group list-group-flush" style="max-height: 500px; overflow-y: auto;">
+            <div 
+              *ngIf="getFilteredEmails().length === 0" 
+              class="list-group-item text-center text-muted py-4"
+            >
+              <p>No emails yet</p>
+            </div>
+
+            <button
+              *ngFor="let email of getFilteredEmails()"
+              type="button"
+              class="list-group-item list-group-item-action text-start"
+              [ngClass]="{ 'list-group-item-light': email.read, active: selectedEmail?.id === email.id }"
+              (click)="selectEmail(email)"
+            >
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1 me-2">
+                  <h6 class="mb-1">
+                    {{ email.subject }}
+                    <span class="badge float-end" [style.background-color]="getEmailTypeColor(email.type)">
+                      {{ email.type | titlecase }}
+                    </span>
+                  </h6>
+                  <small class="text-muted d-block">{{ email.to }}</small>
+                  <small class="text-muted">{{ formatDate(email.sentAt) }}</small>
+                </div>
+                <div *ngIf="!email.read" class="badge bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Clear All Button -->
+          <div class="p-2 border-top">
+            <button 
+              class="btn btn-sm btn-outline-danger w-100" 
+              (click)="clearAllEmails()"
+              *ngIf="emails.length > 0"
+            >
+              Clear All
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main: Email Detail -->
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0" *ngIf="selectedEmail; else noSelection">
+        <div class="card-header bg-light border-bottom">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="mb-1">{{ selectedEmail.subject }}</h5>
+              <small class="text-muted">From: Auto Parts App (support@autoparts.local)</small>
+              <br>
+              <small class="text-muted">To: {{ selectedEmail.to }}</small>
+              <br>
+              <small class="text-muted">{{ formatDate(selectedEmail.sentAt) }}</small>
+            </div>
+            <button class="btn btn-close" (click)="closeEmail()"></button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- HTML Email Body -->
+          <div class="email-body mb-4" [innerHTML]="selectedEmail.htmlBody"></div>
+
+          <!-- Verification Email Actions -->
+          <div *ngIf="selectedEmail.type === 'verification'" class="card bg-light mt-4">
+            <div class="card-header">
+              <h6 class="mb-0"><i class="bi bi-info-circle"></i> Verification Actions</h6>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Verification Token:</label>
+                <div class="input-group">
+                  <input 
+                    type="text" 
+                    class="form-control font-monospace" 
+                    [value]="getVerificationToken(selectedEmail)" 
+                    readonly
+                    style="background-color: #f8f9fa;"
+                  >
+                  <button 
+                    class="btn btn-outline-secondary" 
+                    type="button"
+                    (click)="copyToken(getVerificationToken(selectedEmail) || '')"
+                  >
+                    <i class="bi bi-clipboard"></i> Copy
+                  </button>
+                </div>
+              </div>
+              <div class="d-grid gap-2">
+                <button 
+                  class="btn btn-success" 
+                  (click)="goToVerifyEmail(getVerificationToken(selectedEmail) || '')"
+                >
+                  <i class="bi bi-check-circle"></i> Go to Verify Email Page
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password Reset Email Actions -->
+          <div *ngIf="selectedEmail.type === 'password_reset'" class="card bg-light mt-4">
+            <div class="card-header">
+              <h6 class="mb-0"><i class="bi bi-info-circle"></i> Reset Actions</h6>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Reset Token:</label>
+                <div class="input-group">
+                  <input 
+                    type="text" 
+                    class="form-control font-monospace" 
+                    [value]="getVerificationToken(selectedEmail)" 
+                    readonly
+                    style="background-color: #f8f9fa;"
+                  >
+                  <button 
+                    class="btn btn-outline-secondary" 
+                    type="button"
+                    (click)="copyToken(getVerificationToken(selectedEmail) || '')"
+                  >
+                    <i class="bi bi-clipboard"></i> Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer border-top">
+          <button 
+            class="btn btn-sm btn-outline-danger" 
+            (click)="deleteEmail(selectedEmail.id)"
+          >
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+
+      <!-- No Selection State -->
+      <ng-template #noSelection>
+        <div class="card shadow-sm border-0">
+          <div class="card-body text-center py-5">
+            <i class="bi bi-envelope" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="text-muted mt-3">
+              <strong>📧 Select an email to view details</strong>
+            </p>
+            <p class="text-muted small">
+              When you sign up or reset your password, verification emails will appear here.
+              <br>
+              You can copy verification tokens and click links to test the flow.
+            </p>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

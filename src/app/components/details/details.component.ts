@@ -42,7 +42,8 @@ export class DetailsComponent implements OnInit {
   }
 
   addNow(obj: any) {
-    let username = localStorage.getItem('userLoggedin');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username;
     let item = { ...obj, username: username, quantity: this.quantity };
     this.result = this.cartService.addtoCart(item);
     if (this.result.includes('Cannot add') || this.result.includes('out of stock')) {
@@ -53,7 +54,8 @@ export class DetailsComponent implements OnInit {
   }
 
   toggleWishlist() {
-    let username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username || '';
     if (this.isInWishlist()) {
       this.wishlistService.removeFromWishlist(this.product.productId, username);
       this.displayToast('Removed from wishlist', 'info');
@@ -65,7 +67,8 @@ export class DetailsComponent implements OnInit {
   }
 
   isInWishlist(): boolean {
-    let username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username || '';
     return this.wishlistService.isInWishlist(this.product.productId, username);
   }
 
@@ -86,9 +89,10 @@ export class DetailsComponent implements OnInit {
       this.displayToast(`Cannot order more than ${this.product.stockQuantity} items in stock`, 'error');
       return;
     }
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
     this.order = {
       ...this.product,
-      username: localStorage.getItem('userLoggedin'),
+      username: currentUser.username,
       address: this.address,
       phone: this.phone,
       email: this.email,
@@ -115,7 +119,7 @@ export class DetailsComponent implements OnInit {
   }
 
   getTotalPrice(): number {
-    return this.product ? this.product.productPrice * this.quantity : 0;
+    return this.product ? (this.product.productPrice * (1 - (this.product.discount || 0) / 100)) * this.quantity : 0;
   }
 
   getStars(rating: number): number[] {

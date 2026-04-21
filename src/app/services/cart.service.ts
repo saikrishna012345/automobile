@@ -7,8 +7,26 @@ import { ProductService } from './product.service';
 })
 export class CartService {
   private cart: any[] = [];
+  private readonly CART_STORAGE_KEY = 'userCart';
 
-  constructor(private productService: ProductService) {}
+  constructor(private productService: ProductService) {
+    this.loadCartFromStorage();
+  }
+
+  /**
+   * Load cart from localStorage
+   */
+  private loadCartFromStorage(): void {
+    const stored = localStorage.getItem(this.CART_STORAGE_KEY);
+    this.cart = stored ? JSON.parse(stored) : [];
+  }
+
+  /**
+   * Save cart to localStorage
+   */
+  private saveCartToStorage(): void {
+    localStorage.setItem(this.CART_STORAGE_KEY, JSON.stringify(this.cart));
+  }
 
   addtoCart(obj: any) {
     const globalProduct = this.productService.getProductById(obj.productId);
@@ -29,11 +47,12 @@ export class CartService {
 
     if (existing) {
       existing.quantity += qtyToAdd;
-      return 'Product quantity updated in cart';
+    } else {
+      obj.quantity = qtyToAdd;
+      this.cart.push(obj);
     }
     
-    obj.quantity = qtyToAdd;
-    this.cart.push(obj);
+    this.saveCartToStorage();
     return 'Product added to cart successfully';
   }
 
@@ -49,6 +68,7 @@ export class CartService {
     this.cart = this.cart.filter(
       p => !(p.productId === productId && p.username === username)
     );
+    this.saveCartToStorage();
     return 'Product removed from cart';
   }
 
@@ -65,6 +85,8 @@ export class CartService {
       item.quantity = quantity;
       if (item.quantity <= 0) {
         this.removeFromCart(productId, username);
+      } else {
+        this.saveCartToStorage();
       }
       return 'Quantity updated';
     }
@@ -73,11 +95,12 @@ export class CartService {
 
   clearCart(username: string) {
     this.cart = this.cart.filter(p => p.username !== username);
+    this.saveCartToStorage();
   }
 
   getCartTotal(username: string): number {
     return this.cart
       .filter(p => p.username === username)
-      .reduce((total, item) => total + (item.productPrice * (item.quantity || 1)), 0);
+      .reduce((total, item) => total + (item.productPrice * (1 - (item.discount || 0) / 100) * (item.quantity || 1)), 0);
   }
 }

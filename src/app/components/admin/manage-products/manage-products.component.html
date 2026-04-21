@@ -32,19 +32,23 @@
           <label class="form-label fw-semibold">Description</label>
           <textarea class="form-control" [(ngModel)]="editForm.description" rows="2"></textarea>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
           <label class="form-label fw-semibold">Price (₹)</label>
           <input type="number" class="form-control" [(ngModel)]="editForm.productPrice">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
+          <label class="form-label fw-semibold">Discount (%)</label>
+          <input type="number" class="form-control" [(ngModel)]="editForm.discount" min="0" max="100">
+        </div>
+        <div class="col-md-2">
           <label class="form-label fw-semibold">Rating</label>
           <input type="number" class="form-control" [(ngModel)]="editForm.rating" step="0.1" min="0" max="5">
         </div>
-        <div class="col-md-3">
-          <label class="form-label fw-semibold">Stock Quantity</label>
+        <div class="col-md-2">
+          <label class="form-label fw-semibold">Stock Qty</label>
           <input type="number" class="form-control" [(ngModel)]="editForm.stockQuantity" min="0">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
           <label class="form-label fw-semibold">Image URL</label>
           <input type="text" class="form-control" [(ngModel)]="editForm.imageUrl">
         </div>
@@ -73,6 +77,7 @@
               <th>Product</th>
               <th>Category</th>
               <th>Price</th>
+              <th>Discount</th>
               <th>Stock Qty</th>
               <th>Status</th>
               <th class="text-center">Actions</th>
@@ -93,7 +98,15 @@
                 </div>
               </td>
               <td><span class="badge bg-primary-subtle text-primary">{{ p.category }}</span></td>
-              <td class="fw-bold text-success">₹{{ p.productPrice | number }}</td>
+              <td class="fw-bold text-success">
+                <div>₹{{ p.productPrice | number }}</div>
+                <small *ngIf="p.discount" class="text-danger">(-{{ p.discount }}%)</small>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="p.discount ? 'bg-danger' : 'bg-secondary'">
+                  {{ p.discount ? p.discount + '% OFF' : 'None' }}
+                </span>
+              </td>
 
               <!-- ─── STOCK QUANTITY CONTROL ─── -->
               <td>

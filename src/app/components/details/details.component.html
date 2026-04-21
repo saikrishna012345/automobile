@@ -51,7 +51,17 @@
 
       <!-- Price -->
       <div class="price-section mb-4">
-        <h3 class="text-success fw-bold mb-0">₹{{ product.productPrice | number }}</h3>
+        <!-- Price display -->
+        <ng-container *ngIf="product.discount; else noDiscountDetails">
+          <div class="d-flex align-items-center gap-2 mb-0">
+            <h4 class="text-muted text-decoration-line-through mb-0">₹{{ product.productPrice | number }}</h4>
+            <h2 class="text-danger fw-bolder mb-0">₹{{ product.productPrice * (1 - product.discount / 100) | number:'1.0-0' }}</h2>
+            <span class="badge bg-danger rounded-pill fw-bold" style="font-size: 1rem; padding: 6px 12px;">{{ product.discount }}% OFF</span>
+          </div>
+        </ng-container>
+        <ng-template #noDiscountDetails>
+          <h3 class="text-success fw-bold mb-0">₹{{ product.productPrice | number }}</h3>
+        </ng-template>
         <small class="text-muted">Inclusive of all taxes</small>
       </div>
 
@@ -126,7 +136,12 @@
             <img [src]="product.imageUrl" class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
             <div>
               <h6 class="mb-0 fw-bold">{{ product.productName }}</h6>
-              <p class="mb-0 text-success fw-bold">₹{{ product.productPrice | number }} × {{ quantity }} = ₹{{ getTotalPrice() | number }}</p>
+              <p class="mb-0 fw-bold" [ngClass]="product.discount ? 'text-danger' : 'text-success'">
+                <ng-container *ngIf="product.discount">
+                  <span class="text-muted text-decoration-line-through me-1">₹{{ product.productPrice | number }}</span>
+                </ng-container>
+                ₹{{ product.productPrice * (1 - (product.discount || 0) / 100) | number:'1.0-0' }} × {{ quantity }} = ₹{{ getTotalPrice() | number }}
+              </p>
             </div>
           </div>
         </div>

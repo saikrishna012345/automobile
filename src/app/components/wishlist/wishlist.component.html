@@ -39,7 +39,15 @@
               <p class="card-text text-muted small">{{ item.description }}</p>
               <span class="badge bg-primary-subtle text-primary mb-2" *ngIf="item.category">{{ item.category }}</span>
               <div>
-                <span class="fs-5 fw-bold text-success">₹{{ item.productPrice | number }}</span>
+              <div>
+                <ng-container *ngIf="item.discount; else noDiscountWishlist">
+                  <span class="text-muted text-decoration-line-through me-2 fs-6">₹{{ item.productPrice | number }}</span>
+                  <span class="fs-5 fw-bolder text-danger">₹{{ item.productPrice * (1 - item.discount / 100) | number:'1.0-0' }}</span>
+                </ng-container>
+                <ng-template #noDiscountWishlist>
+                  <span class="fs-5 fw-bold text-success">₹{{ item.productPrice | number }}</span>
+                </ng-template>
+              </div>
               </div>
             </div>
           </a>

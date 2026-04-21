@@ -6,8 +6,26 @@ import { of } from 'rxjs';
 })
 export class WishlistService {
   private wishlist: any[] = [];
+  private readonly WISHLIST_STORAGE_KEY = 'userWishlist';
 
-  constructor() {}
+  constructor() {
+    this.loadWishlistFromStorage();
+  }
+
+  /**
+   * Load wishlist from localStorage
+   */
+  private loadWishlistFromStorage(): void {
+    const stored = localStorage.getItem(this.WISHLIST_STORAGE_KEY);
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+  /**
+   * Save wishlist to localStorage
+   */
+  private saveWishlistToStorage(): void {
+    localStorage.setItem(this.WISHLIST_STORAGE_KEY, JSON.stringify(this.wishlist));
+  }
 
   addToWishlist(obj: any): string {
     const exists = this.wishlist.find(
@@ -17,6 +35,7 @@ export class WishlistService {
       return 'Product is already in your wishlist';
     }
     this.wishlist.push(obj);
+    this.saveWishlistToStorage();
     return 'Product added to wishlist successfully';
   }
 
@@ -28,6 +47,7 @@ export class WishlistService {
     this.wishlist = this.wishlist.filter(
       p => !(p.productId === productId && p.username === username)
     );
+    this.saveWishlistToStorage();
     return 'Product removed from wishlist';
   }
 

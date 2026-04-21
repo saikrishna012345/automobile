@@ -1,0 +1,47 @@
+<div class="container my-5 d-flex justify-content-center">
+  <div class="card shadow-sm border-0" style="max-width: 400px; width: 100%;">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-plus-fill text-success" style="font-size: 3rem;"></i>
+        <h4 class="mt-2">Create Account</h4>
+      </div>
+
+      <form (ngSubmit)="signup()">
+        <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+        <div class="alert alert-success" *ngIf="success">{{ success }}</div>
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" [(ngModel)]="username" required placeholder="Enter username">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" [(ngModel)]="email" required placeholder="Enter email">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" [(ngModel)]="password" required placeholder="Enter password (min 6 chars)">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder="Confirm password">
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 rounded-pill py-2" [disabled]="loading">
+          <span *ngIf="!loading">Sign Up</span>
+          <span *ngIf="loading">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-muted">Already have an account? <a href="#" (click)="navigateToLogin(); $event.preventDefault()" class="text-success text-decoration-none fw-bold">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>

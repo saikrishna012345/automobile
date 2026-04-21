@@ -85,6 +85,7 @@
               <th>Product Name</th>
               <th>Category</th>
               <th>Price</th>
+              <th>Discount</th>
               <th>Rating</th>
               <th>Status</th>
             </tr>
@@ -101,7 +102,15 @@
                 <small class="text-muted">{{ p.description | slice:0:50 }}...</small>
               </td>
               <td><span class="badge bg-primary-subtle text-primary">{{ p.category }}</span></td>
-              <td class="fw-bold text-success">₹{{ p.productPrice | number }}</td>
+              <td class="fw-bold text-success">
+                <div>₹{{ p.productPrice | number }}</div>
+                <small *ngIf="p.discount" class="text-danger">(-{{ p.discount }}%)</small>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="p.discount ? 'bg-danger' : 'bg-secondary'">
+                  {{ p.discount ? p.discount + '% OFF' : 'None' }}
+                </span>
+              </td>
               <td>
                 <span class="text-warning"><i class="bi bi-star-fill"></i></span>
                 <span class="small">{{ p.rating }}</span>

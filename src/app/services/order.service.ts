@@ -12,17 +12,15 @@ export class OrderService {
   constructor(private productService: ProductService) {}
 
   orderNow(obj: any) {
-    const statuses = ['Processing', 'Confirmed', 'Shipped', 'Out for Delivery'];
-    const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
     const orderItem = {
       ...obj,
       orderId: ++this.orderIdCounter,
       orderDate: new Date().toLocaleDateString('en-IN', {
         year: 'numeric', month: 'short', day: 'numeric'
       }),
-      status: randomStatus,
+      status: 'Processing',
       quantity: obj.quantity || 1,
-      totalPrice: (obj.productPrice) * (obj.quantity || 1)
+      totalPrice: (obj.productPrice * (1 - (obj.discount || 0) / 100)) * (obj.quantity || 1)
     };
     this.order.push(orderItem);
     this.productService.reduceStock(obj.productId, orderItem.quantity);
@@ -36,6 +34,9 @@ export class OrderService {
   cancelOrder(orderId: number) {
     const idx = this.order.findIndex(o => o.orderId === orderId);
     if (idx > -1) {
+      if (this.order[idx].status === 'Out for Delivery') {
+        return 'Cannot cancel order - it is out for delivery';
+      }
       this.order[idx].status = 'Cancelled';
       return 'Order cancelled successfully';
     }

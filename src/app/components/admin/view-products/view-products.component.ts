@@ -52,7 +52,7 @@ export class ViewProductsComponent implements OnInit {
   }
 
   getTotalValue(): number {
-    return this.products.reduce((sum, p) => sum + p.productPrice, 0);
+    return this.products.reduce((sum, p) => sum + p.productPrice * (1 - (p.discount || 0) / 100), 0);
   }
 
   getInStockCount(): number {

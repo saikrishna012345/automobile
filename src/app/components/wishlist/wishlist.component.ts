@@ -25,7 +25,8 @@ export class WishlistComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    this.username = currentUser.username || '';
     this.loadWishlist();
   }
 

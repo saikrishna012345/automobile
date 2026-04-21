@@ -31,6 +31,7 @@ export class AddProductsComponent implements OnInit {
       productPrice: new FormControl('', [Validators.required, Validators.min(1)]),
       imageUrl: new FormControl('', [Validators.required]),
       category: new FormControl('', [Validators.required]),
+      discount: new FormControl(0, [Validators.min(0), Validators.max(100)]),
       rating: new FormControl(4.0, [Validators.required, Validators.min(0), Validators.max(5)]),
       inStock: new FormControl(true)
     });
@@ -42,11 +43,12 @@ export class AddProductsComponent implements OnInit {
         ...this.productForm.value,
         productId: 0,
         productPrice: Number(this.productForm.value.productPrice),
+        discount: Number(this.productForm.value.discount || 0),
         rating: Number(this.productForm.value.rating)
       };
       const result = this.productService.addProduct(product);
       this.displayToast(result, 'success');
-      this.productForm.reset({ rating: 4.0, inStock: true });
+      this.productForm.reset({ discount: 0, rating: 4.0, inStock: true });
     } else {
       this.productForm.markAllAsTouched();
       this.displayToast('Please fill all required fields correctly', 'error');

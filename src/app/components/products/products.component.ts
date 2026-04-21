@@ -19,6 +19,7 @@ export class ProductsComponent implements OnInit {
   categories: string[] = [];
   searchTerm: string = '';
   selectedCategory: string = '';
+  selectedDiscount: string = '';
   sortBy: string = '';
   toastMessage: string = '';
   toastType: string = 'success';
@@ -58,11 +59,18 @@ export class ProductsComponent implements OnInit {
       results = results.filter(p => p.category === this.selectedCategory);
     }
 
+    // Discount filter
+    if (this.selectedDiscount) {
+      const discountThreshold = parseInt(this.selectedDiscount);
+      results = results.filter(p => p.discount && p.discount >= discountThreshold);
+    }
+
     // Sort
+    const getPrice = (p: Product) => p.productPrice * (1 - (p.discount || 0) / 100);
     if (this.sortBy === 'priceLow') {
-      results.sort((a, b) => a.productPrice - b.productPrice);
+      results.sort((a, b) => getPrice(a) - getPrice(b));
     } else if (this.sortBy === 'priceHigh') {
-      results.sort((a, b) => b.productPrice - a.productPrice);
+      results.sort((a, b) => getPrice(b) - getPrice(a));
     } else if (this.sortBy === 'name') {
       results.sort((a, b) => a.productName.localeCompare(b.productName));
     } else if (this.sortBy === 'rating') {
@@ -75,6 +83,7 @@ export class ProductsComponent implements OnInit {
   clearFilters() {
     this.searchTerm = '';
     this.selectedCategory = '';
+    this.selectedDiscount = '';
     this.sortBy = '';
     this.filteredProducts = [...this.products];
   }
@@ -82,7 +91,8 @@ export class ProductsComponent implements OnInit {
   quickAddToCart(product: Product, event: Event) {
     event.stopPropagation();
     if (!product.inStock) return;
-    let username = localStorage.getItem('userLoggedin');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username;
     let item = { ...product, username: username, quantity: 1 };
     let result = this.cartService.addtoCart(item);
     if (result.includes('Cannot add') || result.includes('out of stock')) {
@@ -94,7 +104,8 @@ export class ProductsComponent implements OnInit {
 
   toggleWishlist(product: Product, event: Event) {
     event.stopPropagation();
-    let username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username || '';
     if (this.wishlistService.isInWishlist(product.productId, username)) {
       let result = this.wishlistService.removeFromWishlist(product.productId, username);
       this.displayToast(result, 'info');
@@ -106,7 +117,8 @@ export class ProductsComponent implements OnInit {
   }
 
   isInWishlist(productId: number): boolean {
-    let username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    let username = currentUser.username || '';
     return this.wishlistService.isInWishlist(productId, username);
   }
 

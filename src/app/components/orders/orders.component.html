@@ -95,7 +95,7 @@
           <div class="col-md-1 text-center">
             <button class="btn btn-sm btn-outline-danger rounded-pill"
               (click)="cancelOrder(order.orderId)"
-              *ngIf="order.status !== 'Cancelled'"
+              *ngIf="order.status !== 'Cancelled' && order.status !== 'Out for Delivery'"
               title="Cancel Order">
               <i class="bi bi-x-lg"></i>
             </button>

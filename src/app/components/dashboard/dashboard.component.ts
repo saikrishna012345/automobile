@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,11 +21,13 @@ export class DashboardComponent implements DoCheck {
   constructor(
     private cartService: CartService,
     private wishlistService: WishlistService,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
 
   ngDoCheck() {
-    this.username = localStorage.getItem('userLoggedin') || '';
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    this.username = currentUser.username || '';
     this.len = this.cartService.getCartLength(this.username);
     this.wishlistLen = this.wishlistService.getWishlistLength(this.username);
   }
@@ -38,7 +41,7 @@ export class DashboardComponent implements DoCheck {
   }
 
   logout() {
-    localStorage.removeItem('userLoggedin');
+    this.authService.logout();
     this.closeSidebar();
     this.router.navigateByUrl('/login');
   }

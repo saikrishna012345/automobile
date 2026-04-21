@@ -26,7 +26,8 @@ export class OrdersComponent implements OnInit {
   }
 
   loadOrders() {
-    this.orderService.getOrdersByUsername(localStorage.getItem("userLoggedin")).subscribe((e) => {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    this.orderService.getOrdersByUsername(currentUser.username).subscribe((e) => {
       this.allorders = e;
       this.applyFilters();
     });
@@ -52,8 +53,12 @@ export class OrdersComponent implements OnInit {
 
   cancelOrder(orderId: number) {
     let res = this.orderService.cancelOrder(orderId);
-    this.displayToast(res, 'info');
-    this.loadOrders();
+    if (res.includes('Cannot')) {
+      this.displayToast(res, 'error');
+    } else {
+      this.displayToast(res, 'info');
+      this.loadOrders();
+    }
   }
 
   getStatusColor(status: string): string {

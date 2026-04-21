@@ -42,7 +42,7 @@
               </div>
 
               <!-- Price -->
-              <div class="col-md-4">
+              <div class="col-md-3">
                 <label class="form-label fw-semibold">Price (₹) <span class="text-danger">*</span></label>
                 <div class="input-group">
                   <span class="input-group-text">₹</span>
@@ -53,15 +53,24 @@
                 <div class="invalid-feedback d-block" *ngIf="productForm.get('productPrice')?.errors?.['min'] && productForm.get('productPrice')?.touched">Price must be greater than 0</div>
               </div>
 
+              <!-- Discount -->
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Discount (%)</label>
+                <div class="input-group">
+                  <span class="input-group-text">%</span>
+                  <input type="number" class="form-control" formControlName="discount" min="0" max="100" placeholder="0">
+                </div>
+              </div>
+
               <!-- Rating -->
-              <div class="col-md-4">
+              <div class="col-md-3">
                 <label class="form-label fw-semibold">Rating</label>
                 <input type="number" class="form-control" formControlName="rating"
                   step="0.1" min="0" max="5" placeholder="4.0">
               </div>
 
               <!-- In Stock -->
-              <div class="col-md-4">
+              <div class="col-md-3">
                 <label class="form-label fw-semibold">Stock Status</label>
                 <div class="form-check form-switch mt-2">
                   <input class="form-check-input" type="checkbox" formControlName="inStock" id="inStockSwitch">
@@ -96,7 +105,7 @@
                   <button type="submit" class="btn btn-success px-4 rounded-pill">
                     <i class="bi bi-plus-circle me-2"></i>Add Product
                   </button>
-                  <button type="button" class="btn btn-outline-secondary rounded-pill" (click)="productForm.reset({rating: 4.0, inStock: true})">
+                  <button type="button" class="btn btn-outline-secondary rounded-pill" (click)="productForm.reset({discount: 0, rating: 4.0, inStock: true})">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
                   </button>
                 </div>

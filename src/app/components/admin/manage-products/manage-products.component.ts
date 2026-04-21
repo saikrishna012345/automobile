@@ -63,6 +63,7 @@ export class ManageProductsComponent implements OnInit {
     }
     this.editForm.productPrice = Number(this.editForm.productPrice);
     this.editForm.rating = Number(this.editForm.rating);
+    this.editForm.discount = this.editForm.discount ? Number(this.editForm.discount) : 0;
     const result = this.productService.updateProduct(this.editForm);
     this.displayToast(result, 'success');
     this.editingProduct = null;
